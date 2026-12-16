@@ -33,8 +33,8 @@ class ShareConfig():
             ShareConfig.MOUNT_LOCATION
         )
 
-        if os.geteuid() != 0:
-            command = "sudo " + command
+        #if os.geteuid() != 0:
+        #    command = "sudo " + command
 
         return command    
     def Generate_Friendly_Share_Name():
@@ -58,7 +58,7 @@ class SharedFolder(ShareConfig):
         return mount_ret.returncode == 0
 
     def unmount(self):
-        umount_ret = subprocess.run("sudo umount {}".format(ShareConfig.MOUNT_LOCATION),stdout=subprocess.PIPE,stderr=subprocess.PIPE,shell=True)
+        umount_ret = subprocess.run("umount {}".format(ShareConfig.MOUNT_LOCATION),stdout=subprocess.PIPE,stderr=subprocess.PIPE,shell=True)
 
 class ShareManager():
     def __init__(self):
@@ -81,7 +81,7 @@ class ShareManager():
             date_stamp_filename = original_folder_name + "_" + datetime.now().strftime("%H-%M-%S_%m-%d-%Y")
             path = '/'.join(path.split("/")[:-1])
             date_stamp_dir = path + "/" + date_stamp_filename
-            command = "sudo mv {} {}".format(path,date_stamp_dir)
+            command = "mv {} {}".format(path,date_stamp_dir)
             ret = subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,shell=True)
             self.logger.info("Collision removed: {}".format(ret))
         elif os.path.isdir(pyPath):
@@ -111,7 +111,7 @@ class ShareManager():
             self.logger.info("No collision detected")
 
     def _copy_to_share_command(self,source_dir,dest_dir):
-        command = "sudo cp {1}/* {0}/".format(dest_dir,source_dir)
+        command = "cp {1}/* {0}/".format(dest_dir,source_dir)
         self.logger.info(f"Running {command}")
         return command
 
