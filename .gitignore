@@ -4,6 +4,8 @@ include/
 lib/
 specs/
 test_xmls/
+testing/
+test.py
 logs/
 spec_testing/
 spec*/
