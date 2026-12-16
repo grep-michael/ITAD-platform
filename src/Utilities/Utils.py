@@ -155,10 +155,10 @@ class PackageManager():
     def install_packages():
         print("Installing package...")
         try:
-            CommandExecutor.check_call(["installpkg /ITAD_platform/packages/glibc-2.39-x86_64-1.txz"], shell=True, text=True)
+            #CommandExecutor.check_call(["installpkg /ITAD_platform/packages/glibc-2.39-x86_64-1.txz"], shell=True, text=True)
             CommandExecutor.check_call(["installpkg /ITAD_platform/packages/fswebcam-20200725-x86_64-1gds.txz"], shell=True, text=True)
-            CommandExecutor.check_call(["installpkg /ITAD_platform/packages/libx86emu-3.5-x86_64-1cf.txz"], shell=True, text=True)
-            CommandExecutor.check_call(["installpkg /ITAD_platform/packages/hwinfo-23.2-x86_64-1cf.txz"], shell=True, text=True)
+            #CommandExecutor.check_call(["installpkg /ITAD_platform/packages/libx86emu-3.5-x86_64-1cf.txz"], shell=True, text=True)
+            #CommandExecutor.check_call(["installpkg /ITAD_platform/packages/hwinfo-23.2-x86_64-1cf.txz"], shell=True, text=True)
         except subprocess.CalledProcessError as e:
             PACKAGE_LOGGER.error("Failed to install packages")
             PACKAGE_LOGGER.error(e)
