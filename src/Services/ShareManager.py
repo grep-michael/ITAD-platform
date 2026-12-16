@@ -24,7 +24,7 @@ class ShareConfig():
             ip = ShareConfig.IP
             logger.info(f"Converting {ShareConfig.IP} faild: {e}")
 
-        return "sudo mount -t {0} -o username={1},password={2} //{3}/{4} {5}".format(
+        command = "mount -t {0} -o username={1},password={2} //{3}/{4} {5}".format(
             ShareConfig.TYPE,
             ShareConfig.USER,
             ShareConfig.PASSWORD,
@@ -32,7 +32,11 @@ class ShareConfig():
             ShareConfig.SHARE_NAME,
             ShareConfig.MOUNT_LOCATION
         )
-    
+
+        if os.geteuid() != 0:
+            command = "sudo " + command
+
+        return command    
     def Generate_Friendly_Share_Name():
         return "//{0}/{1}".format(ShareConfig.IP,ShareConfig.SHARE_NAME)
 
